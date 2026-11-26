@@ -4,6 +4,12 @@
 
 ### Fixed
 
+- The build no longer fails on GCC 15 with `return discards 'const'
+  qualifier`.  `subs_memmem` hands back a writable pointer into the buffer it
+  was given, as its own loop has always done, but GCC 15 carries the `const`
+  of the argument into the result of `memchr`, which turned the single-byte
+  shortcut into an error under `-Werror`.
+
 - CI: the Test::Nginx cache is now keyed by the Perl build, not just by
   the runner OS.  When the hosted image moved to Ubuntu 26.04 the cached
   `~/perl5` tree was restored against a new interpreter and every test

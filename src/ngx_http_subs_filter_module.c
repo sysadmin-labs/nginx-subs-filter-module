@@ -822,7 +822,9 @@ subs_memmem(const void *l, size_t l_len, const void *s, size_t s_len)
 
     /* special case where s_len == 1 */
     if (s_len == 1) {
-        return memchr(l, (int)*cs, l_len);
+        /* memchr carries the const of "l" into its result on GCC 15;
+           the loop below drops it the same way */
+        return (void *) memchr(l, (int) *cs, l_len);
     }
 
     /* the last position where its possible to find "s" in "l" */
